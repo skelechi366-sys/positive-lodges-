@@ -1,29 +1,152 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Positive Lodges - Umuahia's Best Shortlet</title><style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#f8fafc;color:#0f172a}
-nav{display:flex;justify-content:space-between;padding:16px 6%;background:#0f172a;color:white;position:sticky;top:0}
-.hero{padding:60px 6%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:#e0f2fe}
-.hero h1{font-size:40px}.hero span{color:#0284c7}
-.btn{background:#0284c7;color:white;padding:14px 26px;border-radius:10px;font-weight:700;display:inline-block;margin:5px;text-decoration:none}
-.btn2{background:#25D366}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:40px 6%}
-.card{border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.1);background:white}
-.card img{width:100%;height:240px;object-fit:cover}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Positive Lodges - Stay Positive in Umuahia</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#f8fafc;color:#0f172a;line-height:1.6}
+a{text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:#0f172a;color:#fff;position:sticky;top:0;z-index:10}
+nav b{font-size:20px} nav b span{color:#38bdf8}
+nav .links{display:flex;gap:18px;font-size:14px}
+nav .links a{color:#cbd5e1}
+.btn{background:#0284c7;color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;display:inline-block;border:none;cursor:pointer}
+.btn-green{background:#22c55e}
+.hero{padding:50px 6%;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;background:#fff}
+.hero h1{font-size:44px;line-height:1.1} .hero h1 span{color:#0284c7}
+.hero p{color:#475569;margin:14px 0 20px;max-width:520px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badge{background:#f0f9ff;border:1px solid #bae6fd;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero img{width:100%;height:340px;object-fit:cover;border-radius:20px;cursor:pointer}
+.section{padding:36px 6%}
+.section h2{font-size:28px;margin-bottom:6px}
+.section p.sub{color:#64748b;margin-bottom:18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filter{padding:9px 18px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;cursor:pointer;font-weight:600}
+.filter.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.1)}
+.card img{width:100%;height:210px;object-fit:cover}
 .card-info{padding:16px}
-.price{color:#0284c7;font-weight:800;font-size:18px}
-@media(max-width:768px){.hero{grid-template-columns:1fr;text-align:center}.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
-</style></head><body>
-<nav><b>Positive Lodges</b><span>📍 Bank Road, Umuahia - Stay Positive!</span></nav>
+.card-info h3{font-size:18px}
+.tag{display:inline-block;background:#ecfeff;color:#0369a1;font-size:12px;padding:4px 10px;border-radius:999px;font-weight:700;margin:8px 0}
+.price{color:#0284c7;font-weight:800;font-size:19px;margin-top:8px}
+.price small{color:#64748b;font-weight:400;font-size:13px}
+.book-box{background:#0f172a;color:#fff;border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:10px 6% 40px}
+.book-box input,.book-box select{width:100%;padding:12px;border-radius:10px;border:none;margin-top:6px}
+.book-box label{font-size:13px;color:#cbd5e1}
+.total{background:#fff;color:#0f172a;border-radius:14px;padding:18px;text-align:center}
+.total b{font-size:28px;color:#0284c7}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:#fff;padding:18px;border-radius:16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.feat span{font-size:28px}
+footer{background:#0f172a;color:#94a3b8;text-align:center;padding:22px;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:20px}
+.modal img{max-width:90%;max-height:80vh;border-radius:16px}
+.modal.show{display:flex}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.book-box{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}nav .links{display:none}.hero img{height:260px}.book-box{margin:10px 4% 30px;padding:20px}}
+</style>
+</head>
+<body>
+
+<nav><b>Positive <span>Lodges</span></b><div class="links"><a href="#rooms">Rooms</a><a href="#book">Book</a><a href="#why">Why Us</a></div><a class="btn" style="padding:9px 18px" href="https://wa.me/2349022231788text=Hello%20Positive%20Lodges%20Umuahia">Book Now</a></nav>
+
 <section class="hero">
-<div><h1>Stay <span>Positive, Stay Comfortable</span> in Umuahia</h1>
-<p>Positive Lodges Umuahia — 24/7 Power, Clean Rooms, WiFi, AC, DSTV, Kitchen. Located at Bank Road, Umuahia. Pay on arrival. Book now on WhatsApp.</p>
-<a class="btn" href="https://wa.me/234YOURNUMBER?text=Hello%20Positive%20Lodges%20Umuahia%20I%20want%20to%20book%20a%20room">Check Availability</a>
-<a class="btn btn2" href="https://wa.me/234YOURNUMBER?text=Hello%20Positive%20Lodges%20Umuahia">💬 Book on WhatsApp</a></div>
-<div><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700" style="width:100%;border-radius:18px;height:320px;object-fit:cover"></div>
-</section>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1566669437688-88b0d168d44d?w=600"><div class="card-info"><h3>Positive Standard Room - Umuahia</h3><p>Bed + AC + TV + Private Bathroom + Positive Vibes</p><p class="price">₦25,000 / Night</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600"><div class="card-info"><h3>Positive Executive Suite - Umuahia</h3><p>King Bed + AC + WiFi + Kitchen + Living Room</p><p class="price">₦40,000 / Night</p></div></div>
+<div>
+<h1>Stay <span>Positive,</span><br>Stay Comfortable<br>in Umuahia</h1>
+<p>Clean rooms, 24/7 power, fast WiFi, AC & kitchen. Bank Road, Umuahia. Pay on arrival. No wahala.</p>
+<a class="btn" href="#book">Check Price & Book</a>
+<a class="btn btn-green" href="https://wa.me/2349022231788text=Hello%20Positive%20Lodges%20Umuahia%20I%20want%20to%20book">💬 WhatsApp Us</a>
+<div class="badges"><span class="badge">⚡ 24/7 Power</span><span class="badge">📶 Fast WiFi</span><span class="badge">🧹 Clean Daily</span><span class="badge">📍 Bank Road</span></div>
 </div>
-</body></html>
+<img onclick="openModal(this.src)" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=900" alt="Positive Lodges Umuahia">
+</section>
+
+<div class="section" id="rooms">
+<h2>Choose Your Room</h2>
+<p class="sub">Tap any room to see am big. Filter by type.</p>
+<div class="filters">
+<button class="filter active" onclick="filterRooms('all',this)">All Rooms</button>
+<button class="filter" onclick="filterRooms('standard',this)">Standard</button>
+<button class="filter" onclick="filterRooms('executive',this)">Executive</button>
+<button class="filter" onclick="filterRooms('family',this)">Family</button>
+</div>
+<div class="grid" id="roomGrid">
+<div class="card" data-type="standard" onclick="selectRoom('Standard',25000)"><img src="https://images.unsplash.com/photo-1566669437688-88b0d168d44d?w=700"><div class="card-info"><span class="tag">STANDARD • 2 GUESTS</span><h3>Positive Standard Room</h3><p>Bed + AC + TV + Private Bathroom</p><p class="price">₦25,000 <small>/ Night</small></p></div></div>
+<div class="card" data-type="executive" onclick="selectRoom('Executive',40000)"><img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=700"><div class="card-info"><span class="tag">EXECUTIVE • 3 GUESTS</span><h3>Positive Executive Suite</h3><p>King Bed + AC + WiFi + Kitchen + Living Room</p><p class="price">₦40,000 <small>/ Night</small></p></div></div>
+<div class="card" data-type="family" onclick="selectRoom('Family',55000)"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700"><div class="card-info"><span class="tag">FAMILY • 5 GUESTS</span><h3>Positive Family Apartment</h3><p>2 Bedrooms + Kitchen + Living Room + Balcony</p><p class="price">₦55,000 <small>/ Night</small></p></div></div>
+</div>
+</div>
+
+<div class="book-box" id="book">
+<div>
+<h2 style="font-size:24px">Book in 30 Seconds</h2>
+<p style="color:#cbd5e1;font-size:14px">Pick room + dates, we go calculate total for you. Then send am to WhatsApp.</p><br>
+<label>Room Type</label>
+<select id="roomType" onchange="calc()"><option value="25000">Standard - ₦25,000</option><option value="40000">Executive - ₦40,000</option><option value="55000">Family - ₦55,000</option></select><br><br>
+<label>Check-in Date</label><input type="date" id="checkin" onchange="calc()">
+<label>Check-out Date</label><input type="date" id="checkout" onchange="calc()">
+<label>Your Name</label><input type="text" id="guestName" placeholder="e.g. Chidi Okafor">
+</div>
+<div class="total">
+<p>YOUR TOTAL</p><b id="totalPrice">₦25,000</b><p id="nightText" style="color:#64748b">1 Night • Standard</p><br>
+<button class="btn btn-green" style="width:100%" onclick="bookWhatsApp()">Book on WhatsApp →</button>
+<p style="font-size:12px;color:#94a3b8;margin-top:10px">Pay on arrival • Free cancellation • No card needed</p>
+</div>
+</div>
+
+<div class="section" id="why">
+<h2>Why People Love Positive Lodges</h2>
+<div class="features">
+<div class="feat"><span>⚡</span><h3>24/7 Power</h3><p>Generator + Inverter, light no dey go</p></div>
+<div class="feat"><span>📶</span><h3>Fast WiFi</h3><p>Stream, work, video call freely</p></div>
+<div class="feat"><span>🧹</span><h3>Super Clean</h3><p>Room cleaned before every guest</p></div>
+<div class="feat"><span>🔒</span><h3>Safe & Secure</h3><p>Gate, CCTV, quiet area in Umuahia</p></div>
+</div>
+</div>
+
+<footer><b style="color:#fff">Positive Lodges</b> • Bank Road, Umuahia • Stay Positive! • WhatsApp: 2349022231788</footer>
+
+<div class="modal" id="modal" onclick="this.classList.remove('show')"><img id="modalImg"></div>
+
+<script>
+function filterRooms(type,btn){
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = (type==='all' || c.dataset.type===type) ? 'block' : 'none';
+  });
+}
+function openModal(src){ document.getElementById('modalImg').src=src; document.getElementById('modal').classList.add('show'); }
+function selectRoom(name,price){
+  document.getElementById('roomType').value=price;
+  document.getElementById('book').scrollIntoView({behavior:'smooth'});
+  calc();
+}
+function calc(){
+  let price = Number(document.getElementById('roomType').value);
+  let ci = new Date(document.getElementById('checkin').value);
+  let co = new Date(document.getElementById('checkout').value);
+  let nights = 1;
+  if(ci && co && co>ci){ nights = Math.round((co-ci)/(1000*60*60*24)); }
+  let name = document.getElementById('roomType').options[document.getElementById('roomType').selectedIndex].text.split(' -')[0];
+  document.getElementById('totalPrice').innerText = '₦' + (price*nights).toLocaleString();
+  document.getElementById('nightText').innerText = nights + ' Night(s) • ' + name;
+}
+function bookWhatsApp(){
+  let room = document.getElementById('roomType').options[document.getElementById('roomType').selectedIndex].text;
+  let ci = document.getElementById('checkin').value || 'Not picked';
+  let co = document.getElementById('checkout').value || 'Not picked';
+  let name = document.getElementById('guestName').value || 'Guest';
+  let total = document.getElementById('totalPrice').innerText;
+  let msg = `Hello Positive Lodges Umuahia! I am ${name}. I want to book ${room}. Check-in: ${ci}, Check-out: ${co}. Total: ${total}`;
+  window.open('https://wa.me/2349022231788?text=' + encodeURIComponent(msg), '_blank');
+}
+calc();
+</script>
+</body>
+</html>
